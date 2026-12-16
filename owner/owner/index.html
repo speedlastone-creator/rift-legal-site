@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIFT | Owner Control Center</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d18;color:#eef3ff;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#0d1525;border-right:1px solid #1d2b43;padding:25px 16px}
+.logo{font-size:27px;font-weight:900;letter-spacing:4px;color:#64a2ff;margin:5px 12px 35px}
+.label{font-size:10px;color:#687c9d;letter-spacing:2px;margin:25px 12px 12px}
+.nav{display:block;width:100%;text-align:left;padding:13px 12px;margin:4px 0;border:0;border-radius:8px;background:transparent;color:#a9bad3;cursor:pointer;font-size:14px}
+.nav:hover,.nav.active{background:#1a2b48;color:white}
+main{flex:1;padding:35px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;gap:15px}
+.top h1{font-size:27px}
+.owner{background:#182b48;padding:10px 15px;border-radius:20px;color:#82b5ff;font-size:12px}
+.subtitle{color:#8496b3;margin-top:8px;font-size:14px}
+.page{display:none}
+.page.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:17px;margin:25px 0}
+.card{background:#101b2d;border:1px solid #20314d;padding:22px;border-radius:12px;margin-bottom:18px}
+.card h3{font-size:15px;margin-bottom:12px}
+.number{font-size:28px;font-weight:bold;margin-top:10px}
+.muted{color:#879bb9;font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #25344b;gap:12px}
+.row:last-child{border:0}
+button.action{background:#2867c7;color:white;border:0;border-radius:7px;padding:10px 15px;cursor:pointer}
+button.action:hover{background:#3981e8}
+input,textarea{width:100%;background:#0a1322;border:1px solid #2b3c57;border-radius:7px;padding:12px;color:white;margin:9px 0 16px}
+textarea{min-height:90px;resize:vertical}
+.danger{background:#8e303c!important}
+.notice{background:#19283e;border:1px solid #2a4265;padding:14px;border-radius:8px;color:#a9bfdc;font-size:13px;line-height:1.6;margin-bottom:20px}
+@media(max-width:700px){.layout{display:block}.sidebar{width:100%;padding:15px}.sidebar .nav{width:auto;display:inline-block;margin:3px}main{padding:20px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">RIFT.</div>
+<div class="label">CONTROL CENTER</div>
+<button class="nav active" onclick="showPage('overview',this)">▦ Overview</button>
+<button class="nav" onclick="showPage('application',this)">⚙ Application</button>
+<button class="nav" onclick="showPage('bot',this)">◈ Bot Management</button>
+<button class="nav" onclick="showPage('servers',this)">▣ Servers</button>
+<button class="nav" onclick="showPage('support',this)">✉ Support Center</button>
+<button class="nav" onclick="showPage('website',this)">◎ Website</button>
+<button class="nav" onclick="showPage('security',this)">♢ Security</button>
+<button class="nav" onclick="showPage('logs',this)">☷ Activity Logs</button>
+<div class="label">ACCOUNT</div>
+<button class="nav" onclick="alert('Owner authentication is not connected yet.')">♙ Owner Account</button>
+</aside>
+
+<main>
+<div class="top">
+<div><h1 id="heading">Overview</h1><p class="subtitle">RIFT application control center</p></div>
+<div class="owner">OWNER ACCESS · DEMO</div>
+</div>
+
+<section id="overview" class="page active">
+<div class="notice">Welcome to your RIFT Owner Control Center. This is currently a visual prototype. Changes are not saved to a live application yet.</div>
+<div class="stats">
+<div class="card"><p class="muted">Total Servers</p><div class="number">—</div></div>
+<div class="card"><p class="muted">Total Users</p><div class="number">—</div></div>
+<div class="card"><p class="muted">Commands Used</p><div class="number">—</div></div>
+<div class="card"><p class="muted">Bot Status</p><div class="number" style="font-size:19px;color:#e9bd63">Waiting</div></div>
+</div>
+<div class="card"><h3>System Overview</h3><div class="row"><span>Website</span><span style="color:#63d99a">Published</span></div><div class="row"><span>Backend</span><span style="color:#e9bd63">Not connected</span></div><div class="row"><span>Discord Bot</span><span style="color:#e9bd63">Not connected</span></div></div>
+</section>
+
+<section id="application" class="page">
+<div class="card"><h3>Application Settings</h3>
+<label>Application Name</label><input id="appName" value="RIFT">
+<label>Application Description</label><textarea id="appDescription">A powerful Discord management bot.</textarea>
+<label>Announcement</label><textarea id="announcement" placeholder="Write an announcement..."></textarea>
+<button class="action" onclick="demo('Application settings')">Save Settings</button></div>
+</section>
+
+<section id="bot" class="page">
+<div class="card"><h3>Bot Controls</h3>
+<div class="row"><span>Bot connection</span><span class="muted">Not connected</span></div>
+<div class="row"><span>Bot activity</span><span class="muted">Not connected</span></div>
+<div class="row"><span>Command management</span><button class="action" onclick="demo('Command management')">Manage</button></div>
+<p class="muted">Live restart and bot controls will require the running backend.</p></div>
+</section>
+
+<section id="servers" class="page">
+<div class="card"><h3>Server Management</h3><p class="muted">Connected Discord servers will appear here after Discord authentication is implemented.</p></div>
+</section>
+
+<section id="support" class="page">
+<div class="card"><h3>Support Center</h3><p class="muted">Support tickets and bug reports will appear here when connected to the backend.</p></div>
+</section>
+
+<section id="website" class="page">
+<div class="card"><h3>Website Management</h3>
+<label>Homepage announcement</label><textarea id="webAnnouncement" placeholder="Enter website announcement..."></textarea>
+<button class="action" onclick="demo('Website announcement')">Save Announcement</button>
+</div>
+<div class="card"><h3>Maintenance Mode</h3><p class="muted">Maintenance mode is not connected yet.</p><button class="action" onclick="demo('Maintenance mode')">Configure</button></div>
+</section>
+
+<section id="security" class="page">
+<div class="card"><h3>Security & Access</h3>
+<div class="row"><span>Owner-only access</span><span style="color:#e9bd63">Not configured</span></div>
+<div class="row"><span>Discord OAuth2</span><span style="color:#e9bd63">Not connected</span></div>
+<div class="row"><span>Audit logging</span><span style="color:#e9bd63">Not connected</span></div>
+<p class="muted">Real owner authentication must be implemented before publishing private controls.</p>
+</div></section>
+
+<section id="logs" class="page">
+<div class="card"><h3>Activity Logs</h3><p class="muted">No live activity logs are available yet. Backend integration is required.</p></div>
+</section>
+</main>
+</div>
+<script>
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+button.classList.add('active');
+const names={overview:'Overview',application:'Application Management',bot:'Bot Management',servers:'Server Management',support:'Support Center',website:'Website Management',security:'Security & Administration',logs:'Activity Logs'};
+document.getElementById('heading').textContent=names[id];
+}
+function demo(name){alert(name+' is a demo control. It will work after secure backend integration.');}
+</script>
+</body>
+</html>
