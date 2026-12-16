@@ -1,6 +1,6 @@
 
 from flask import Flask, jsonify, request
-from database import (
+from .database import (
     initialize_database,
     get_server_settings,
     save_server_settings
