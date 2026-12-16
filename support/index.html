@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIFT | Support</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#edf3ff;font-family:Arial,sans-serif}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1d2d47}
+.logo{font-size:27px;font-weight:900;color:#78aaff}
+nav a{color:#aabbd5;text-decoration:none;margin-left:20px}
+nav a:hover{color:#78aaff}
+main{max-width:850px;margin:65px auto;padding:20px}
+h1{font-size:42px}
+p{color:#91a4c0;line-height:1.7}
+.card{background:#101a2d;border:1px solid #263b5b;border-radius:12px;padding:25px;margin-top:22px}
+input,textarea{width:100%;padding:14px;margin:9px 0;background:#080d18;border:1px solid #263b5b;border-radius:8px;color:white}
+textarea{min-height:130px;resize:vertical}
+button{background:#3678d8;color:white;border:0;padding:14px 22px;border-radius:8px;cursor:pointer;font-weight:bold}
+button:hover{background:#5595f5}
+h2{color:#78aaff}
+footer{text-align:center;padding:35px;color:#657994}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">RIFT.</div>
+<nav>
+<a href="../">Home</a>
+<a href="../commands/">Commands</a>
+<a href="./">Support</a>
+<a href="../privacy/">Privacy</a>
+</nav>
+</header>
+<main>
+<h1>How can we help?</h1>
+<p>Need assistance with RIFT? Send us a message and our support team will help you.</p>
+
+<div class="card">
+<h2>Contact Support</h2>
+<form onsubmit="sendEmail(event)">
+<input id="name" placeholder="Your name" required>
+<input id="email" type="email" placeholder="Your email" required>
+<input id="subject" placeholder="Subject" required>
+<textarea id="message" placeholder="Describe your issue..." required></textarea>
+<button type="submit">Send Support Request</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Frequently Asked Questions</h2>
+<h3>How do I invite RIFT?</h3>
+<p>Use the official RIFT bot invite link when it is available.</p>
+<h3>How do I get help?</h3>
+<p>Use the contact form above to email our support team.</p>
+<h3>Where can I find commands?</h3>
+<p>Visit our <a href="../commands/" style="color:#78aaff">Commands page</a>.</p>
+</div>
+</main>
+<footer>© 2026 RIFT. All rights reserved.</footer>
+<script>
+function sendEmail(event){
+event.preventDefault();
+const name=document.getElementById("name").value;
+const email=document.getElementById("email").value;
+const subject=document.getElementById("subject").value;
+const message=document.getElementById("message").value;
+const body="Name: "+name+"\nEmail: "+email+"\n\n"+message;
+window.location.href="mailto:speedlastone@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+</script>
+</body>
+</html>
