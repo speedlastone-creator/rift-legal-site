@@ -3,113 +3,85 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RIFT | Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIFT Dashboard</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#edf3ff;font-family:Arial,sans-serif}
-.sidebar{position:fixed;left:0;top:0;width:230px;height:100vh;background:#0d1628;border-right:1px solid #263b5b;padding:25px 18px}
-.logo{font-size:28px;font-weight:900;color:#78aaff;margin-bottom:35px}
-.sidebar a{display:block;padding:13px;margin:5px 0;color:#aabbd5;text-decoration:none;border-radius:8px;cursor:pointer}
-.sidebar a:hover,.sidebar a.active{background:#192b46;color:#78aaff}
-main{margin-left:230px;padding:35px;max-width:1200px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px}
-button{background:#3678d8;color:white;border:0;padding:12px 17px;border-radius:8px;cursor:pointer;font-weight:bold}
-button:hover{background:#5595f5}
-.panel{display:none}
-.panel.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:25px}
-.card{background:#101a2d;border:1px solid #263b5b;padding:22px;border-radius:12px}
-.card h3{color:#78aaff}
-p{color:#91a4c0;line-height:1.6}
-.setting{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #263b5b;padding:17px 0}
-input[type=checkbox]{width:19px;height:19px;accent-color:#3678d8}
-select{background:#080d18;color:white;border:1px solid #263b5b;padding:10px;border-radius:7px}
-h1{font-size:32px}
-.note{background:#2b2515;border:1px solid #725a29;padding:15px;border-radius:9px;color:#f0d28a;margin-top:20px}
-@media(max-width:650px){
-.sidebar{position:relative;width:100%;height:auto}
-main{margin-left:0;padding:20px}
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080d19;color:#fff}
+header{height:75px;background:#0d1526;border-bottom:1px solid #1b2942;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#5795ff}
+.login{background:#5865f2;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold}
+main{max-width:1100px;margin:65px auto;padding:20px}
+h1{font-size:38px;margin-bottom:12px}
+.subtitle{color:#91a2bd;margin-bottom:35px}
+.status{background:#101d32;border:1px solid #203554;padding:20px;border-radius:12px;margin-bottom:25px}
+.dot{color:#f0b84a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#101827;border:1px solid #20304b;border-radius:13px;padding:23px}
+.card h2{font-size:18px;margin-bottom:10px}
+.card p{color:#91a2bd;font-size:14px;line-height:1.6;margin-bottom:20px}
+.toggle{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#c8d4e8}
+input[type=checkbox]{width:19px;height:19px;accent-color:#5795ff}
+footer{text-align:center;color:#64748b;padding:35px}
+.notice{margin-top:25px;color:#91a2bd;font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
-<aside class="sidebar">
-<div class="logo">RIFT.</div>
-<a class="active" onclick="showPanel('overview',this)">Overview</a>
-<a onclick="showPanel('server',this)">Server Settings</a>
-<a onclick="showPanel('moderation',this)">Moderation</a>
-<a onclick="showPanel('tickets',this)">Tickets</a>
-<a href="../">Back to Website</a>
-</aside>
+
+<header>
+<div class="logo">RIFT</div>
+<a class="login" href="#" onclick="alert('Discord login will be connected when the backend is ready.');return false;">Login with Discord</a>
+</header>
 
 <main>
-<div class="top">
-<div>
 <h1>Dashboard</h1>
-<p>Manage your RIFT server experience.</p>
-</div>
-<button onclick="login()">Login with Discord</button>
+<p class="subtitle">Manage your Discord server with RIFT.</p>
+
+<div class="status">
+<strong>Bot status:</strong> <span class="dot">● Waiting for connection</span>
 </div>
 
-<div class="note">Demo dashboard: settings are not saved and Discord login is not connected yet.</div>
+<div class="grid">
 
-<section id="overview" class="panel active">
-<h2>Overview</h2>
-<div class="cards">
-<div class="card"><h3>Bot Status</h3><h2>Demo</h2><p>Live connection not available</p></div>
-<div class="card"><h3>Moderation</h3><h2>Settings</h2><p>Configure your preferences</p></div>
-<div class="card"><h3>Tickets</h3><h2>Settings</h2><p>Configure ticket preferences</p></div>
-</div>
-</section>
-
-<section id="server" class="panel">
-<h2>Server Settings</h2>
 <div class="card">
-<div class="setting"><span>Welcome Messages</span><input type="checkbox"></div>
-<div class="setting"><span>Leave Messages</span><input type="checkbox"></div>
-<div class="setting"><span>Server Logs</span><input type="checkbox"></div>
+<h2>Welcome Messages</h2>
+<p>Automatically welcome new members to your server.</p>
+<label class="toggle">Enable welcome messages <input type="checkbox"></label>
 </div>
-</section>
 
-<section id="moderation" class="panel">
-<h2>Moderation Settings</h2>
 <div class="card">
-<div class="setting"><span>Anti-Spam</span><input type="checkbox"></div>
-<div class="setting"><span>Anti-Raid</span><input type="checkbox"></div>
-<div class="setting"><span>Auto Moderation</span><input type="checkbox"></div>
+<h2>Leave Messages</h2>
+<p>Send a message when a member leaves your server.</p>
+<label class="toggle">Enable leave messages <input type="checkbox"></label>
 </div>
-</section>
 
-<section id="tickets" class="panel">
-<h2>Ticket Settings</h2>
 <div class="card">
-<div class="setting">
-<span>Enable Ticket System</span>
-<input type="checkbox">
+<h2>Anti-Spam</h2>
+<p>Protect your server from repeated spam messages.</p>
+<label class="toggle">Enable anti-spam <input type="checkbox"></label>
 </div>
-<div class="setting">
-<span>Ticket Category</span>
-<select><option>Select category</option><option>Support</option><option>Staff</option></select>
+
+<div class="card">
+<h2>Anti-Raid</h2>
+<p>Help protect your community from sudden raid activity.</p>
+<label class="toggle">Enable anti-raid <input type="checkbox"></label>
 </div>
-<div class="setting">
-<span>Staff Notifications</span>
-<input type="checkbox">
+
+<div class="card">
+<h2>Ticket System</h2>
+<p>Allow members to open support tickets.</p>
+<label class="toggle">Enable tickets <input type="checkbox"></label>
 </div>
+
 </div>
-</section>
+
+<p class="notice">
+Demo dashboard: these settings are not saved yet. Discord login and live bot controls will be connected after the backend is deployed.
+</p>
 </main>
 
-<script>
-function showPanel(id,link){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));
-link.classList.add('active');
-}
-function login(){
-alert("Discord login is not connected yet. A secure backend and Discord OAuth2 setup are required.");
-}
-</script>
+<footer>© 2026 RIFT. All rights reserved.</footer>
+
 </body>
 </html>
+
