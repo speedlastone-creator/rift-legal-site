@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIFT | Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#edf3ff;font-family:Arial,sans-serif}
+.sidebar{position:fixed;left:0;top:0;width:230px;height:100vh;background:#0d1628;border-right:1px solid #263b5b;padding:25px 18px}
+.logo{font-size:28px;font-weight:900;color:#78aaff;margin-bottom:35px}
+.sidebar a{display:block;padding:13px;margin:5px 0;color:#aabbd5;text-decoration:none;border-radius:8px;cursor:pointer}
+.sidebar a:hover,.sidebar a.active{background:#192b46;color:#78aaff}
+main{margin-left:230px;padding:35px;max-width:1200px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px}
+button{background:#3678d8;color:white;border:0;padding:12px 17px;border-radius:8px;cursor:pointer;font-weight:bold}
+button:hover{background:#5595f5}
+.panel{display:none}
+.panel.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:25px}
+.card{background:#101a2d;border:1px solid #263b5b;padding:22px;border-radius:12px}
+.card h3{color:#78aaff}
+p{color:#91a4c0;line-height:1.6}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #263b5b;padding:17px 0}
+input[type=checkbox]{width:19px;height:19px;accent-color:#3678d8}
+select{background:#080d18;color:white;border:1px solid #263b5b;padding:10px;border-radius:7px}
+h1{font-size:32px}
+.note{background:#2b2515;border:1px solid #725a29;padding:15px;border-radius:9px;color:#f0d28a;margin-top:20px}
+@media(max-width:650px){
+.sidebar{position:relative;width:100%;height:auto}
+main{margin-left:0;padding:20px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="logo">RIFT.</div>
+<a class="active" onclick="showPanel('overview',this)">Overview</a>
+<a onclick="showPanel('server',this)">Server Settings</a>
+<a onclick="showPanel('moderation',this)">Moderation</a>
+<a onclick="showPanel('tickets',this)">Tickets</a>
+<a href="../">Back to Website</a>
+</aside>
+
+<main>
+<div class="top">
+<div>
+<h1>Dashboard</h1>
+<p>Manage your RIFT server experience.</p>
+</div>
+<button onclick="login()">Login with Discord</button>
+</div>
+
+<div class="note">Demo dashboard: settings are not saved and Discord login is not connected yet.</div>
+
+<section id="overview" class="panel active">
+<h2>Overview</h2>
+<div class="cards">
+<div class="card"><h3>Bot Status</h3><h2>Demo</h2><p>Live connection not available</p></div>
+<div class="card"><h3>Moderation</h3><h2>Settings</h2><p>Configure your preferences</p></div>
+<div class="card"><h3>Tickets</h3><h2>Settings</h2><p>Configure ticket preferences</p></div>
+</div>
+</section>
+
+<section id="server" class="panel">
+<h2>Server Settings</h2>
+<div class="card">
+<div class="setting"><span>Welcome Messages</span><input type="checkbox"></div>
+<div class="setting"><span>Leave Messages</span><input type="checkbox"></div>
+<div class="setting"><span>Server Logs</span><input type="checkbox"></div>
+</div>
+</section>
+
+<section id="moderation" class="panel">
+<h2>Moderation Settings</h2>
+<div class="card">
+<div class="setting"><span>Anti-Spam</span><input type="checkbox"></div>
+<div class="setting"><span>Anti-Raid</span><input type="checkbox"></div>
+<div class="setting"><span>Auto Moderation</span><input type="checkbox"></div>
+</div>
+</section>
+
+<section id="tickets" class="panel">
+<h2>Ticket Settings</h2>
+<div class="card">
+<div class="setting">
+<span>Enable Ticket System</span>
+<input type="checkbox">
+</div>
+<div class="setting">
+<span>Ticket Category</span>
+<select><option>Select category</option><option>Support</option><option>Staff</option></select>
+</div>
+<div class="setting">
+<span>Staff Notifications</span>
+<input type="checkbox">
+</div>
+</div>
+</section>
+</main>
+
+<script>
+function showPanel(id,link){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));
+link.classList.add('active');
+}
+function login(){
+alert("Discord login is not connected yet. A secure backend and Discord OAuth2 setup are required.");
+}
+</script>
+</body>
+</html>
