@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIFT | System Status</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#edf3ff;font-family:Arial,sans-serif}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1d2d47}
+.logo{font-size:27px;font-weight:900;color:#78aaff}
+nav a{color:#aabbd5;text-decoration:none;margin-left:20px}
+nav a:hover{color:#78aaff}
+main{max-width:900px;margin:65px auto;padding:20px}
+h1{font-size:42px}
+p{color:#91a4c0;line-height:1.7}
+.banner{background:#102b27;border:1px solid #236b54;padding:22px;border-radius:12px;color:#70e2b2;margin:25px 0}
+.card{background:#101a2d;border:1px solid #263b5b;padding:22px;border-radius:12px;margin-top:15px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.status{color:#70e2b2;font-weight:bold}
+.dot{display:inline-block;width:9px;height:9px;background:#70e2b2;border-radius:50%;margin-right:8px}
+button{background:#3678d8;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;margin-top:20px}
+footer{text-align:center;padding:35px;color:#657994}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">RIFT.</div>
+<nav>
+<a href="../">Home</a>
+<a href="../commands/">Commands</a>
+<a href="../support/">Support</a>
+<a href="./">Status</a>
+</nav>
+</header>
+<main>
+<h1>System Status</h1>
+<p>Check the reported status of RIFT services.</p>
+
+<div class="banner">
+<strong><span class="dot"></span>All Systems Operational</strong>
+<p>Demo status only. Live monitoring is not connected yet.</p>
+</div>
+
+<h2>Services</h2>
+<div class="card">
+<div class="item"><strong>Discord Bot</strong><span class="status">● Operational</span></div>
+</div>
+<div class="card">
+<div class="item"><strong>Website</strong><span class="status">● Operational</span></div>
+</div>
+<div class="card">
+<div class="item"><strong>Dashboard</strong><span class="status">● Planned</span></div>
+</div>
+<div class="card">
+<div class="item"><strong>Support System</strong><span class="status">● Operational</span></div>
+</div>
+
+<button onclick="location.reload()">Refresh Status</button>
+<p id="updated"></p>
+</main>
+<footer>© 2026 RIFT. All rights reserved.</footer>
+<script>
+document.getElementById("updated").textContent=
+"Page refreshed: "+new Date().toLocaleString();
+</script>
+</body>
+</html>
