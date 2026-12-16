@@ -1,17 +1,23 @@
 
 from flask import Flask, jsonify, request
+from database import (
+    initialize_database,
+    get_server_settings,
+    save_server_settings
+)
+import os
+import hmac
 
 app = Flask(__name__)
 
-# Temporary settings storage
-server_settings = {}
+initialize_database()
 
 @app.route("/")
 def home():
     return jsonify({
         "name": "RIFT API",
         "status": "online",
-        "version": "1.0.0"
+        "version": "1.1.0"
     })
 
 @app.route("/api/status")
@@ -21,20 +27,23 @@ def status():
         "status": "waiting_for_bot_connection"
     })
 
+def authorized():
+    expected = os.environ.get("RIFT_API_KEY", "")
+    provided = request.headers.get("X-API-Key", "")
+    return bool(expected) and hmac.compare_digest(expected, provided)
+
 @app.route("/api/settings/<server_id>", methods=["GET"])
 def get_settings(server_id):
-    settings = server_settings.get(server_id, {
-        "welcome_messages": False,
-        "leave_messages": False,
-        "anti_spam": False,
-        "anti_raid": False,
-        "tickets": False
-    })
+    if not authorized():
+        return jsonify({"error": "Unauthorized"}), 401
 
-    return jsonify(settings)
+    return jsonify(get_server_settings(server_id))
 
 @app.route("/api/settings/<server_id>", methods=["POST"])
 def save_settings(server_id):
+    if not authorized():
+        return jsonify({"error": "Unauthorized"}), 401
+
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
@@ -48,18 +57,19 @@ def save_settings(server_id):
         "tickets"
     }
 
-    if not all(key in allowed and isinstance(value, bool)
-               for key, value in data.items()):
+    if not all(
+        key in allowed and isinstance(value, bool)
+        for key, value in data.items()
+    ):
         return jsonify({"error": "Invalid setting"}), 400
 
-    server_settings[server_id] = {
-        **server_settings.get(server_id, {}),
-        **data
-    }
+    settings = get_server_settings(server_id)
+    settings.update(data)
+    save_server_settings(server_id, settings)
 
     return jsonify({
         "success": True,
-        "settings": server_settings[server_id]
+        "settings": settings
     })
 
 if __name__ == "__main__":
