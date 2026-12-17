@@ -3,104 +3,92 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RIFT | Discord Bot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIFT — Discord Management</title>
+<meta name="description" content="RIFT is your all-in-one Discord server management platform.">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#edf3ff;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1d2d47;flex-wrap:wrap;gap:15px}
-.logo{font-size:29px;font-weight:900;color:#78aaff;letter-spacing:3px}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#aabbd5;text-decoration:none;font-size:14px}
-nav a:hover{color:#78aaff}
-.hero{text-align:center;padding:110px 20px 90px;background:radial-gradient(ellipse at top,#172c4c,#080d18 70%)}
-.tag{display:inline-block;padding:8px 15px;border:1px solid #294d7d;border-radius:30px;color:#78aaff;font-size:13px}
-h1{font-size:58px;margin:25px 0 10px}
-h1 span{color:#78aaff}
-.hero p{color:#91a4c0;max-width:570px;margin:15px auto;line-height:1.8}
-.buttons{margin-top:30px;display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
-.btn{padding:14px 23px;border-radius:8px;text-decoration:none;font-weight:bold;background:#3678d8;color:white}
-.btn.secondary{background:#101a2d;border:1px solid #263b5b}
-section{max-width:1100px;margin:auto;padding:65px 20px}
-.section-title{text-align:center;font-size:32px}
-.subtitle{text-align:center;color:#91a4c0;margin-bottom:35px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#101a2d;border:1px solid #263b5b;padding:25px;border-radius:13px;text-decoration:none;color:white;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#78aaff}
-.card h3{color:#78aaff}
-.card p{color:#91a4c0;line-height:1.6}
-.icon{font-size:28px}
-.cta{text-align:center;background:#101a2d;border:1px solid #263b5b;border-radius:15px;padding:45px 20px}
-footer{text-align:center;border-top:1px solid #1d2d47;padding:35px;color:#657994}
-footer a{color:#91a4c0;text-decoration:none;margin:0 9px}
-@media(max-width:650px){h1{font-size:40px}header{justify-content:center}nav{justify-content:center}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#050810;color:#fff}
+header{height:80px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #17243b}
+.logo{font-size:28px;font-weight:900;letter-spacing:3px;color:#fff}
+.logo span{color:#3985ff}
+nav a{color:#aab5ca;text-decoration:none;margin-left:25px;font-size:14px}
+nav a:hover{color:#438cff}
+.hero{min-height:570px;display:flex;align-items:center;padding:80px 10%;background:radial-gradient(ellipse at 70% 40%,#10234a 0%,#080e1d 45%,#050810 75%)}
+.hero-content{max-width:650px}
+.tag{display:inline-block;padding:9px 15px;border:1px solid #244b85;border-radius:30px;color:#70aaff;font-size:12px;margin-bottom:25px}
+h1{font-size:65px;line-height:1.08;margin-bottom:22px}
+h1 span{color:#438cff}
+.hero p{color:#9eabc2;line-height:1.8;font-size:17px;max-width:540px}
+.buttons{display:flex;gap:15px;margin-top:30px;flex-wrap:wrap}
+.btn{padding:15px 23px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:14px}
+.primary{background:#276bea;color:white}
+.secondary{border:1px solid #34435c;color:white}
+section{padding:75px 9%}
+.section-title{text-align:center;font-size:34px;margin-bottom:15px}
+.subtitle{text-align:center;color:#91a0b8;margin-bottom:45px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.feature{background:#0b1221;border:1px solid #1b2a43;padding:28px;border-radius:13px}
+.feature .icon{font-size:28px;margin-bottom:18px}
+.feature h3{margin-bottom:12px}
+.feature p{color:#93a1b8;line-height:1.7;font-size:14px}
+.cta{text-align:center;background:linear-gradient(120deg,#0b1730,#101f40);border:1px solid #1d3965;border-radius:18px;padding:55px 20px}
+.cta p{color:#aab7cb;margin:15px 0 25px}
+footer{padding:30px 9%;border-top:1px solid #17243b;color:#78869e;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+footer a{color:#9eb7df;text-decoration:none;margin-left:15px}
+@media(max-width:650px){header{padding:0 5%;height:auto;min-height:75px;flex-wrap:wrap;gap:12px;padding-top:15px;padding-bottom:15px}nav a{margin-left:0;margin-right:13px;font-size:12px}.hero{padding:65px 7%}h1{font-size:43px}section{padding:60px 7%}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">RIFT.</div>
-<nav>
-<a href="./">Home</a>
-<a href="commands/">Commands</a>
-<a href="support/">Support</a>
-<a href="status/">Status</a>
-<a href="dashboard/">Dashboard</a>
-</nav>
+  <div class="logo">R<span>I</span>FT.</div>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="commands/">Commands</a>
+    <a href="support/">Support</a>
+  </nav>
 </header>
 
+<main>
 <div class="hero">
-<div class="tag">YOUR DISCORD SERVER, UPGRADED</div>
-<h1>Meet <span>RIFT</span></h1>
-<p>A powerful Discord bot designed to help communities stay organized, protected, and connected.</p>
-<div class="buttons">
-<a class="btn" href="commands/">Explore Commands</a>
-<a class="btn secondary" href="dashboard/">Open Dashboard</a>
-</div>
+  <div class="hero-content">
+    <div class="tag">● THE NEXT GENERATION OF DISCORD MANAGEMENT</div>
+    <h1>Manage your server.<br><span>Your way.</span></h1>
+    <p>Meet RIFT — a modern Discord management platform designed to make your community safer, smarter and easier to manage.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://scnx.app/">Explore RIFT</a>
+      <a class="btn secondary" href="support/">Get Support →</a>
+    </div>
+  </div>
 </div>
 
-<section>
-<h2 class="section-title">Everything in One Place</h2>
-<p class="subtitle">Discover the tools available across RIFT.</p>
-<div class="cards">
-<a class="card" href="commands/">
-<div class="icon">⚡</div>
-<h3>Commands</h3>
-<p>Explore available commands and bot features.</p>
-</a>
-<a class="card" href="support/">
-<div class="icon">🎧</div>
-<h3>Support Center</h3>
-<p>Get help and contact the RIFT support team.</p>
-</a>
-<a class="card" href="status/">
-<div class="icon">📡</div>
-<h3>System Status</h3>
-<p>View the reported status of RIFT services.</p>
-</a>
-<a class="card" href="dashboard/">
-<div class="icon">⚙️</div>
-<h3>Dashboard</h3>
-<p>Explore the server configuration interface.</p>
-</a>
-</div>
+<section id="features">
+  <h2 class="section-title">Everything you need.</h2>
+  <p class="subtitle">Powerful tools. One platform. Your community.</p>
+  <div class="features">
+    <div class="feature"><div class="icon">🛡️</div><h3>Server Security</h3><p>Help protect your community with moderation and security tools.</p></div>
+    <div class="feature"><div class="icon">✅</div><h3>Verification</h3><p>Give new members a clear and simple verification experience.</p></div>
+    <div class="feature"><div class="icon">⚙️</div><h3>Management</h3><p>Manage your server tools and settings from one place.</p></div>
+    <div class="feature"><div class="icon">📊</div><h3>Control Center</h3><p>Explore your RIFT dashboard and platform tools.</p></div>
+  </div>
 </section>
 
 <section>
-<div class="cta">
-<h2>Ready to explore RIFT?</h2>
-<p style="color:#91a4c0">Visit our support center or explore the available features.</p>
-<a class="btn" href="support/">Get Support</a>
-</div>
+  <div class="cta">
+    <h2>Ready to upgrade your community?</h2>
+    <p>Discover a better way to manage your Discord server.</p>
+    <a class="btn primary" href="https://scnx.app/">Get Started →</a>
+  </div>
 </section>
+</main>
 
 <footer>
-<p>© 2026 RIFT. All rights reserved.</p>
-<a href="terms/">Terms of Service</a>
-<a href="privacy/">Privacy Policy</a>
-<a href="support/">Support</a>
+  <div>© 2026 RIFT. All rights reserved.</div>
+  <div>
+    <a href="terms/">Terms</a>
+    <a href="privacy/">Privacy</a>
+    <a href="support/">Support</a>
+  </div>
 </footer>
-
 </body>
 </html>
-
